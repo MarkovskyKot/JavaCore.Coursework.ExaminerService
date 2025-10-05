@@ -6,9 +6,7 @@ import java.util.Collection;
 import java.util.Optional;
 
 public interface QuestionRepository {
-    Question create(Question question);
-
-    Question add(Long id);
+    Question add(Question question);
 
     Question remove(Long id);
 

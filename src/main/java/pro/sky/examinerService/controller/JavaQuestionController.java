@@ -3,7 +3,6 @@ package pro.sky.examinerService.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pro.sky.examinerService.domain.Question;
-import pro.sky.examinerService.dto.QuestionRequest;
 import pro.sky.examinerService.service.QuestionService;
 
 import java.util.Collection;
@@ -17,10 +16,11 @@ public class JavaQuestionController {
         this.questionService = questionService;
     }
 
-    @GetMapping("/create")
-    public ResponseEntity<Question> createQuestion(@RequestParam String question, @RequestParam String answer) {
+    @GetMapping("/add")
+    public ResponseEntity<Question> addQuestion(@RequestParam(name = "question") String question,
+                                                @RequestParam(name = "answer") String answer) {
         Question newQuestion = new Question(null, question, answer);
-        Question added = questionService.createQuestion(newQuestion);
+        Question added = questionService.addQuestion(newQuestion);
         return ResponseEntity.ok(added);
     }
 

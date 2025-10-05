@@ -8,6 +8,12 @@ public class Question {
     private final String answer;
 
     public Question(Long id, String question, String answer) {
+        if (question == null || question.isBlank()) {
+            throw new IllegalArgumentException("Question text cannot be empty!");
+        }
+        if (answer == null || answer.isBlank()) {
+            throw new IllegalArgumentException("Answer cannot be empty!");
+        }
         this.id = id;
         this.question = question;
         this.answer = answer;
@@ -33,12 +39,12 @@ public class Question {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Question question = (Question) o;
-        return Objects.equals(id, question.id);
+        Question question1 = (Question) o;
+        return Objects.equals(question, question1.question) && Objects.equals(answer, question1.answer);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return Objects.hash(question, answer);
     }
 }

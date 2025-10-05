@@ -22,7 +22,7 @@ public class ExaminerServiceImpl implements ExaminerService {
 
     @Override
     public Collection<Question> getQuestions(int amount) {
-        Collection<Question> allQuestions = questionService.qetAllQuestions();
+        Collection<Question> allQuestions = new HashSet<>(questionService.qetAllQuestions());
         if (amount > allQuestions.size()) {
             throw new ExamException("Requested amount (" + amount + ") exceeds available questions (" + allQuestions.size() + ")");
         }

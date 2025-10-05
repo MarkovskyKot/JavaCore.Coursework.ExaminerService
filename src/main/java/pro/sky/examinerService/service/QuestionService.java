@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.Optional;
 
 public interface QuestionService {
-    Question createQuestion(Question question);
+    Question addQuestion(Question question);
 
     Question removeQuestion(Long id);
 

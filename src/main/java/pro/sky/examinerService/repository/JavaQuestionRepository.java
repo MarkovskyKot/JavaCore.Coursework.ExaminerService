@@ -1,5 +1,6 @@
 package pro.sky.examinerService.repository;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Repository;
 import pro.sky.examinerService.domain.Question;
 
@@ -8,8 +9,9 @@ import java.util.*;
 @Repository
 public class JavaQuestionRepository implements QuestionRepository {
     private final Map<Long, Question> questions = new HashMap<>();
-    private static final Long idCounter = 1L;
+    private static Long idCounter = 1L;
 
+    @PostConstruct
     private void questions() {
         List<Question> baseQuestions = Arrays.asList(
                 new Question(generateId(), "What is JAVA?", "Programming language"),
@@ -22,33 +24,32 @@ public class JavaQuestionRepository implements QuestionRepository {
     }
 
     private Long generateId() {
-        return idCounter+1L;
+        return idCounter++;
     }
 
     @Override
-    public Question create(Question question) {
+    public Question add(Question question) {
         question.setId(generateId());
-        questions.put(question.getId(),question);
+        questions.put(question.getId(), question);
         return question;
     }
 
     @Override
-    public Question add(Long id) {
-        return null;
-    }
-
-    @Override
     public Question remove(Long id) {
-        return null;
+        Question removed = questions.remove(id);
+        if (removed == null) {
+            throw new NoSuchElementException("Question not found with ID: " + id);
+        }
+        return removed;
     }
 
     @Override
     public Optional<Question> findQuestionById(Long id) {
-        return Optional.empty();
+        return Optional.ofNullable(questions.get(id));
     }
 
     @Override
     public Collection<Question> getAll() {
-        return List.of();
+        return Collections.unmodifiableCollection(questions.values());
     }
 }
